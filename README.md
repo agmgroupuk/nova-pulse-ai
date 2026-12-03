@@ -22,7 +22,7 @@ Checkout uses Stripe's hosted page by default. The API key is only used in Pages
    | --- | --- | --- |
    | `STRIPE_SECRET_KEY` | Yes | Stripe secret API key. Use a test key while `STRIPE_MODE=test`. |
    | `STRIPE_MODE` | No | `test` (default) or `live`; key prefix and webhook `livemode` are checked against it. |
-   | `SITE_URL` | Yes | Canonical site origin, e.g. `https://your-domain.example`. |
+   | `SITE_URL` | Yes | Canonical site origin. For production, set this to `https://v4u.ai`. |
    | `SUCCESS_URL` | No | Override success return URL. Defaults to `/success.html?session_id={CHECKOUT_SESSION_ID}` on `SITE_URL`. |
    | `CANCEL_URL` | No | Override cancellation return URL. Defaults to `/?checkout=cancelled` on `SITE_URL`. |
    | `STRIPE_API_VERSION` | No | Optional Stripe API version override. If omitted, Stripe uses the account's default version. |
@@ -30,7 +30,7 @@ Checkout uses Stripe's hosted page by default. The API key is only used in Pages
 
    Store `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` as encrypted Cloudflare secrets, not plain-text build variables. For local development, use a local-only `.dev.vars` file and do not commit it.
 
-4. In Stripe's Developers → Webhooks, add `https://your-domain.example/api/webhook` and subscribe to:
+4. In Stripe's Developers → Webhooks, add `https://v4u.ai/api/webhook` for Production and subscribe to:
    - `checkout.session.completed`
    - `invoice.paid`
    - `invoice.payment_failed`
@@ -50,7 +50,7 @@ For a move to live mode, configure the live Stripe key, set `STRIPE_MODE=live`, 
 3. Use the repository root as the project root, no build command, and `.` as the build output directory. Pages automatically deploys the `functions/` directory alongside the static site.
 4. Add the environment variables/secrets and the `STRIPE_EVENTS` KV binding described above for Preview and Production.
 5. Attach the custom domain in Pages → Custom domains and wait for Cloudflare to provision HTTPS. Set `SITE_URL` to the final HTTPS origin.
-6. Configure separate test and live Stripe webhook endpoints if both Pages environments are used.
+6. Configure separate test and live Stripe webhook endpoints if both Pages environments are used. Set `SITE_URL` separately for Preview if using Pages Preview URLs.
 
 Subsequent pushes to the production branch trigger automatic production deployments; other branches and pull requests use Pages Preview deployments.
 
