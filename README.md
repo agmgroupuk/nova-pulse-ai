@@ -25,10 +25,12 @@ Checkout uses Stripe's hosted page by default. The API key is only used in Pages
    | `SITE_URL` | Yes | Canonical site origin. For production, set this to `https://v4u.ai`. |
    | `SUCCESS_URL` | No | Override success return URL. Defaults to `/success.html?session_id={CHECKOUT_SESSION_ID}` on `SITE_URL`. |
    | `CANCEL_URL` | No | Override cancellation return URL. Defaults to `/?checkout=cancelled` on `SITE_URL`. |
-   | `STRIPE_API_VERSION` | No | Optional Stripe API version override. If omitted, Stripe uses the account's default version. |
+   | `STRIPE_API_VERSION` | No | Stripe API version sent with requests. The env template pins `2026-11-18.endive`; remove it to use the account default. |
    | `STRIPE_WEBHOOK_SECRET` | Webhook only | Signing secret (`whsec_...`) for this environment's Stripe webhook endpoint. |
 
    Store `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` as encrypted Cloudflare secrets, not plain-text build variables. For local development, use a local-only `.dev.vars` file and do not commit it.
+
+The repository includes `.env.example` and a local `.env` template. The `.env` file is ignored by Git and contains only non-secret settings (`SITE_URL`, `STRIPE_MODE`, and `STRIPE_API_VERSION`), so it is safe to import in Cloudflare Pages. Add `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` separately through Cloudflare's encrypted Secret fields; do not put real credentials in the import file. `STRIPE_EVENTS` is configured as a KV binding, not imported as an environment variable.
 
 4. In Stripe's Developers → Webhooks, add `https://v4u.ai/api/webhook` for Production and subscribe to:
    - `checkout.session.completed`

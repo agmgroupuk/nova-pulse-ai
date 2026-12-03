@@ -47,12 +47,15 @@ export async function onRequestPost({ request, env }) {
     const { successUrl, cancelUrl } = getReturnUrls(env);
     const form = new URLSearchParams({
       mode,
+      ui_mode: "hosted_page",
       success_url: successUrl,
       cancel_url: cancelUrl,
       "line_items[0][price]": price.id,
       billing_address_collection: "auto",
       allow_promotion_codes: "false",
       submit_type: "auto",
+      integration_identifier: "hosted_web_0002",
+      origin_context: "web",
     });
     if (mode === "payment" || price.recurring?.usage_type !== "metered") {
       form.set("line_items[0][quantity]", "1");
