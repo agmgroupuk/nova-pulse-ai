@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101522">
+    <meta name="description" content="Explore plans and products from Panna Intelligence. Choose a subscription or make a one-time purchase.">
+    <title>Panna Intelligence — Plans &amp; products</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="Panna Intelligence home">
+        <span class="brand-mark" aria-hidden="true">P</span>
+        <span>PANNA<span class="brand-light"> INTELLIGENCE</span></span>
+      </a>
+      <a class="header-link" href="#catalog">Explore offerings <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> A clearer way forward</p>
+          <h1 id="hero-title">Make your next move <span>count.</span></h1>
+          <p class="hero-description">Thoughtful tools and services for people building what comes next. Find the right fit and get started today.</p>
+          <a class="primary-link" href="#catalog">Explore plans <span aria-hidden="true">↓</span></a>
+          <div class="trust-note"><span class="lock-icon" aria-hidden="true">◇</span> Secure checkout, powered by Stripe</div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="orb-core"><span>PI</span></div>
+          <span class="art-caption">THINK CLEARLY<br>MOVE CONFIDENTLY</span>
+          <span class="art-index">01 — 03</span>
+        </div>
+        <div class="hero-meta"><span>INDEPENDENT THINKING.</span><span>MEANINGFUL PROGRESS.</span></div>
+      </section>
+
+      <section class="catalog-section" id="catalog" aria-labelledby="catalog-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">The catalog</p>
+            <h2 id="catalog-title">Find your starting point.</h2>
+          </div>
+          <p class="section-aside">Every offering, in one place.<br>Choose what works for you.</p>
+        </div>
+        <div class="catalog-toolbar">
+          <div class="filter-group" role="group" aria-label="Filter offerings">
+            <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">All offerings</button>
+            <button class="filter-button" type="button" data-filter="subscription" aria-pressed="false">Subscriptions</button>
+            <button class="filter-button" type="button" data-filter="one_time" aria-pressed="false">One-time</button>
+          </div>
+          <p class="catalog-count" id="catalog-count" aria-live="polite"></p>
+        </div>
+        <div class="catalog-status" id="catalog-status" role="status" aria-live="polite">
+          <span class="loading-mark" aria-hidden="true"></span>
+          <span>Loading the latest offerings…</span>
+        </div>
+        <div class="product-grid" id="product-grid"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand footer-brand" href="/">
+        <span class="brand-mark" aria-hidden="true">P</span>
+        <span>PANNA<span class="brand-light"> INTELLIGENCE</span></span>
+      </a>
+      <p>© <span id="current-year"></span> Panna Intelligence</p>
+      <p>Payments securely processed by Stripe.</p>
+    </footer>
+  </body>
+</html>
