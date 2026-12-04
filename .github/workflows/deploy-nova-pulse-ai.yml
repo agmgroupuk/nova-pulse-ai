@@ -1,0 +1,36 @@
+name: Deploy Nova Pulse AI
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check Cloudflare API token
+        id: auth
+        env:
+          CF_API_TOKEN: ${{ secrets.NOVA_CLOUDFLARE_API_TOKEN }}
+        run: |
+          if [ -z "$CF_API_TOKEN" ]; then
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "::notice title=Nova deployment skipped::Add the NOVA_CLOUDFLARE_API_TOKEN repository secret to enable deployment."
+          else
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Deploy to Cloudflare Pages
+        if: steps.auth.outputs.configured == 'true'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.NOVA_CLOUDFLARE_API_TOKEN }}
+          accountId: 2e9ce6c53daa468f046dba13d010e06e
+          command: pages deploy . --project-name=nova-pulse-ai --branch=main
