@@ -59,6 +59,7 @@ a { color: inherit; }
 }
 
 .brand-light { color: #adb2bc; font-weight: 500; }
+.brand-name { text-transform: uppercase; }
 
 .header-link {
   color: #d7d9de;
@@ -342,6 +343,50 @@ h2 {
 .return-card h1 { font-size: 34px; margin: 0 auto 15px; }
 .return-card p { color: #adb3bd; font-size: 14px; line-height: 1.8; margin-bottom: 27px; }
 .return-card .primary-link { justify-content: center; }
+
+html[data-brand-theme="nova"] {
+  --ink: #11182a;
+  --muted: #737d92;
+  --line: #e2e8f0;
+  --paper: #f7f9fc;
+  --accent: #65ead6;
+  --night: #0a1020;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+html[data-brand-theme="nova"] .hero {
+  background:
+    radial-gradient(ellipse at 82% 36%, rgba(86, 115, 255, .18), transparent 34%),
+    radial-gradient(ellipse at 57% 92%, rgba(54, 220, 199, .1), transparent 42%),
+    var(--night);
+}
+
+html[data-brand-theme="nova"] .brand-mark {
+  background: linear-gradient(135deg, #65ead6, #a5a8ff);
+  box-shadow: 0 0 24px rgba(101, 234, 214, .22);
+}
+
+html[data-brand-theme="nova"] .orbit { border-color: rgba(101, 234, 214, .2); }
+html[data-brand-theme="nova"] .orbit-one { border-color: rgba(138, 150, 255, .3); }
+
+html[data-brand-theme="nova"] .orb-core {
+  background: radial-gradient(circle at 34% 28%, #303960, #151d39 65%, #0b1124);
+  border-color: rgba(101, 234, 214, .58);
+  box-shadow: 0 0 90px rgba(101, 234, 214, .14), inset 0 0 60px rgba(138, 150, 255, .1);
+}
+
+html[data-brand-theme="nova"] .orb-core:after { border-color: rgba(138, 150, 255, .5); }
+html[data-brand-theme="nova"] .primary-link { border-radius: 6px; }
+html[data-brand-theme="nova"] .primary-link:hover { background: #8af3e3; }
+html[data-brand-theme="nova"] .product-card { border-radius: 12px; box-shadow: 0 8px 26px rgba(24, 37, 66, .045); }
+html[data-brand-theme="nova"] .product-card:hover { border-color: #b7c1d5; box-shadow: 0 14px 32px rgba(24, 37, 66, .09); }
+html[data-brand-theme="nova"] .product-image { background: #eaf0ff; }
+html[data-brand-theme="nova"] .product-image-placeholder { background: linear-gradient(135deg, #e8f0ff, #dff9f4); color: #5370a8; }
+html[data-brand-theme="nova"] .product-type { color: #347e85; }
+html[data-brand-theme="nova"] .buy-button { border-radius: 6px; }
+html[data-brand-theme="nova"] .buy-button:hover { background: #283756; }
+html[data-brand-theme="nova"] .loading-mark { border-top-color: #507edc; }
+html[data-brand-theme="nova"] .return-card { background: #111a31; border-color: #263453; border-radius: 14px; }
 
 @keyframes spin { to { transform: rotate(360deg); } }
 
