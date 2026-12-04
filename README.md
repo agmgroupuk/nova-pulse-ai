@@ -29,7 +29,7 @@ Checkout uses Stripe's hosted page by default. The API key is only used in Pages
    | `CANCEL_URL` | No | Override cancellation return URL. Defaults to `/?checkout=cancelled` on `SITE_URL`. |
    | `STRIPE_API_VERSION` | No | Stripe API version sent with requests. The env template pins `2026-11-18.endive`; remove it to use the account default. |
    | `STRIPE_WEBHOOK_SECRET` | Webhook only | Signing secret (`whsec_...`) for this environment's Stripe webhook endpoint. |
-   | `BRAND_NAME`, `BRAND_MARK`, `BRAND_HERO_MARK`, `BRAND_THEME`, `BRAND_THEME_COLOR` | No | Optional deployment-specific brand name, header mark, hero artwork mark, theme (`panna` or `nova`), and browser theme color. |
+   | `BRAND_NAME`, `BRAND_MARK`, `BRAND_HERO_MARK`, `BRAND_HEADER_PRIMARY`, `BRAND_HEADER_SECONDARY`, `BRAND_THEME`, `BRAND_THEME_COLOR` | No | Optional deployment-specific brand name, header/hero marks, header text split, theme (`panna` or `nova`), and browser theme color. |
    | `BRAND_DESCRIPTION`, `BRAND_EYEBROW`, `BRAND_HERO_*`, `BRAND_META_*`, `BRAND_CATALOG_*` | No | Optional metadata and landing-page copy overrides. |
 
    Store `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` as encrypted Cloudflare secrets, not plain-text build variables. For local development, use a local-only `.dev.vars` file and do not commit it.

@@ -2,6 +2,8 @@ const DEFAULT_BRAND = {
   name: "Panna Intelligence",
   mark: "P",
   heroMark: "PI",
+  headerPrimary: "PANNA",
+  headerSecondary: " INTELLIGENCE",
   themeColor: "#101522",
   description: "Explore plans and products from Panna Intelligence. Choose a subscription or make a one-time purchase.",
   eyebrow: "A clearer way forward",
@@ -37,6 +39,10 @@ export async function onRequest({ env, next }) {
     name: env.BRAND_NAME || DEFAULT_BRAND.name,
     mark: env.BRAND_MARK || DEFAULT_BRAND.mark,
     heroMark: env.BRAND_HERO_MARK || DEFAULT_BRAND.heroMark,
+    headerPrimary: env.BRAND_HEADER_PRIMARY || (env.BRAND_NAME ? env.BRAND_NAME.toUpperCase() : DEFAULT_BRAND.headerPrimary),
+    headerSecondary: env.BRAND_HEADER_SECONDARY !== undefined
+      ? env.BRAND_HEADER_SECONDARY
+      : (env.BRAND_NAME ? "" : DEFAULT_BRAND.headerSecondary),
     themeColor: env.BRAND_THEME_COLOR || DEFAULT_BRAND.themeColor,
     description: env.BRAND_DESCRIPTION || DEFAULT_BRAND.description,
     eyebrow: env.BRAND_EYEBROW || DEFAULT_BRAND.eyebrow,

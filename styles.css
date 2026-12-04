@@ -59,7 +59,7 @@ a { color: inherit; }
 }
 
 .brand-light { color: #adb2bc; font-weight: 500; }
-.brand-name { text-transform: uppercase; }
+.brand-label { text-transform: uppercase; }
 
 .header-link {
   color: #d7d9de;
