@@ -17,8 +17,8 @@ async function verifyCheckout() {
     if (!response.ok) throw new Error("Checkout status could not be verified.");
 
     if (result.status === "paid") {
-      title.textContent = "Thank you for choosing us.";
-      message.textContent = "Your payment is confirmed. Thank you for your purchase.";
+      title.textContent = "Your Nova plan is confirmed.";
+      message.textContent = "Your payment is confirmed. Welcome to Nova Pulse AI.";
     } else if (result.status === "processing") {
       title.textContent = "Your payment is processing.";
       message.textContent = "Your checkout is complete. Payment confirmation may take a little while.";

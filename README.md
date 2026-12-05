@@ -1,8 +1,8 @@
-# Panna Intelligence
+# Nova Pulse AI
 
-A responsive Stripe Checkout storefront deployed as a Cloudflare Pages site. Product data and active prices are loaded from Stripe at runtime; no product names, prices, or price IDs are maintained in the frontend.
+A responsive Nova Pulse AI storefront deployed on Cloudflare Pages. Product data and active prices are loaded from Stripe at runtime; no product names, prices, or price IDs are maintained in the frontend.
 
-The same repository can serve separate Pages projects and Stripe accounts. Each deployment keeps its own environment variables, Stripe webhook, KV namespace, and optional storefront branding. The branding middleware uses the original Panna Intelligence copy and theme when no branding variables are set.
+The site supports Stripe test Checkout sessions and is prepared to switch to live mode through environment configuration.
 
 ## What is included
 
@@ -24,19 +24,19 @@ Checkout uses Stripe's hosted page by default. The API key is only used in Pages
    | --- | --- | --- |
    | `STRIPE_SECRET_KEY` | Yes | Stripe secret API key. Use a test key while `STRIPE_MODE=test`. |
    | `STRIPE_MODE` | No | `test` (default) or `live`; key prefix and webhook `livemode` are checked against it. |
-   | `SITE_URL` | Yes | Canonical site origin. For production, set this to `https://v4u.ai`. |
+   | `SITE_URL` | Yes | Canonical site origin. For production, set this to `https://hopez.ai`. |
    | `SUCCESS_URL` | No | Override success return URL. Defaults to `/success.html?session_id={CHECKOUT_SESSION_ID}` on `SITE_URL`. |
    | `CANCEL_URL` | No | Override cancellation return URL. Defaults to `/?checkout=cancelled` on `SITE_URL`. |
    | `STRIPE_API_VERSION` | No | Stripe API version sent with requests. The env template pins `2026-11-18.endive`; remove it to use the account default. |
    | `STRIPE_WEBHOOK_SECRET` | Webhook only | Signing secret (`whsec_...`) for this environment's Stripe webhook endpoint. |
-   | `BRAND_NAME`, `BRAND_MARK`, `BRAND_HERO_MARK`, `BRAND_HEADER_PRIMARY`, `BRAND_HEADER_SECONDARY`, `BRAND_THEME`, `BRAND_THEME_COLOR` | No | Optional deployment-specific brand name, header/hero marks, header text split, theme (`panna` or `nova`), and browser theme color. |
+   | `BRAND_NAME`, `BRAND_MARK`, `BRAND_HERO_MARK`, `BRAND_HEADER_PRIMARY`, `BRAND_HEADER_SECONDARY`, `BRAND_THEME`, `BRAND_THEME_COLOR` | No | Optional deployment-specific brand name, header/hero marks, header text split, theme, and browser theme color. |
    | `BRAND_DESCRIPTION`, `BRAND_EYEBROW`, `BRAND_HERO_*`, `BRAND_META_*`, `BRAND_CATALOG_*` | No | Optional metadata and landing-page copy overrides. |
 
    Store `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` as encrypted Cloudflare secrets, not plain-text build variables. For local development, use a local-only `.dev.vars` file and do not commit it.
 
 The repository includes `.env.example` and a local `.env` template. The `.env` file is ignored by Git and contains only non-secret settings (`SITE_URL`, `STRIPE_MODE`, and `STRIPE_API_VERSION`), so it is safe to import in Cloudflare Pages. Add `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` separately through Cloudflare's encrypted Secret fields; do not put real credentials in the import file. `STRIPE_EVENTS` is configured as a KV binding, not imported as an environment variable.
 
-4. In Stripe's Developers → Webhooks, add `https://v4u.ai/api/webhook` for Production and subscribe to:
+4. In Stripe's Developers → Webhooks, add `https://hopez.ai/api/webhook` for Production and subscribe to:
    - `checkout.session.completed`
    - `invoice.paid`
    - `invoice.payment_failed`
@@ -51,14 +51,14 @@ For a move to live mode, configure the live Stripe key, set `STRIPE_MODE=live`, 
 
 ## Cloudflare Pages deployment
 
-1. Push this project to the `agmm4u/panna-intellegence` GitHub repository.
+1. Connect this project to `agmgroupuk/nova-pulse-ai` in Cloudflare Pages.
 2. In Cloudflare, create a Pages project and connect that repository. Set the production branch to the repository's production branch (commonly `main`).
 3. Use the repository root as the project root, no build command, and `.` as the build output directory. Pages automatically deploys the `functions/` directory alongside the static site.
 4. Add the environment variables/secrets and the `STRIPE_EVENTS` KV binding described above for Preview and Production.
 5. Attach the custom domain in Pages → Custom domains and wait for Cloudflare to provision HTTPS. Set `SITE_URL` to the final HTTPS origin.
 6. Configure separate test and live Stripe webhook endpoints if both Pages environments are used. Set `SITE_URL` separately for Preview if using Pages Preview URLs.
 
-For a separate Nova Pulse AI deployment, use its own Cloudflare Pages project and test-mode Stripe account. Configure `BRAND_NAME=Nova Pulse AI`, `BRAND_MARK=NP`, `BRAND_HERO_MARK=NP`, and `BRAND_THEME=nova`, then set the optional `BRAND_*` copy variables as desired. Configure that project's own `SITE_URL`, Stripe test key, webhook secret, and `STRIPE_EVENTS` KV binding. These values do not need source changes and do not alter the Panna project when its environment remains unchanged.
+For production, configure `BRAND_NAME=Nova Pulse AI`, `BRAND_MARK=NP`, `BRAND_HERO_MARK=NP`, and `BRAND_THEME=nova`. Configure `SITE_URL`, the Stripe test key, webhook secret, and `STRIPE_EVENTS` KV binding in the Nova Pages project.
 
 Subsequent pushes to the production branch trigger automatic production deployments; other branches and pull requests use Pages Preview deployments.
 

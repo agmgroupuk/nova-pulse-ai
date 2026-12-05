@@ -1,23 +1,23 @@
 const DEFAULT_BRAND = {
-  name: "Panna Intelligence",
-  mark: "P",
-  heroMark: "PI",
-  headerPrimary: "PANNA",
-  headerSecondary: " INTELLIGENCE",
-  themeColor: "#101522",
-  description: "Explore plans and products from Panna Intelligence. Choose a subscription or make a one-time purchase.",
-  eyebrow: "A clearer way forward",
-  heroLead: "Make your next move",
-  heroHighlight: "count.",
-  heroDescription: "Thoughtful tools and services for people building what comes next. Find the right fit and get started today.",
-  heroArtLineOne: "THINK CLEARLY",
-  heroArtLineTwo: "MOVE CONFIDENTLY",
-  metaLeft: "INDEPENDENT THINKING.",
-  metaRight: "MEANINGFUL PROGRESS.",
-  catalogEyebrow: "The catalog",
-  catalogTitle: "Find your starting point.",
-  catalogAsideLineOne: "Every offering, in one place.",
-  catalogAsideLineTwo: "Choose what works for you.",
+  name: "Nova Pulse AI",
+  mark: "NP",
+  heroMark: "NP",
+  headerPrimary: "NOVA",
+  headerSecondary: " PULSE AI",
+  themeColor: "#0a1020",
+  description: "AI services and subscription plans from Nova Pulse AI.",
+  eyebrow: "Intelligence in motion",
+  heroLead: "Turn ambitious ideas",
+  heroHighlight: "into momentum.",
+  heroDescription: "Discover practical AI services built to accelerate workflows, sharpen decisions, and help teams move with confidence.",
+  heroArtLineOne: "PULSE",
+  heroArtLineTwo: "FORWARD",
+  metaLeft: "AI WORKFLOWS.",
+  metaRight: "MEASURABLE MOMENTUM.",
+  catalogEyebrow: "Nova catalog",
+  catalogTitle: "Choose your advantage.",
+  catalogAsideLineOne: "Active plans and services.",
+  catalogAsideLineTwo: "Secured by Stripe.",
 };
 
 function escapeHtml(value) {
@@ -58,7 +58,7 @@ export async function onRequest({ env, next }) {
     catalogAsideLineOne: env.BRAND_CATALOG_ASIDE_LINE_ONE || DEFAULT_BRAND.catalogAsideLineOne,
     catalogAsideLineTwo: env.BRAND_CATALOG_ASIDE_LINE_TWO || DEFAULT_BRAND.catalogAsideLineTwo,
   };
-  const theme = env.BRAND_THEME === "nova" ? "nova" : "panna";
+  const theme = "nova";
   let html = await response.text();
 
   for (const [key, value] of Object.entries(values)) {
